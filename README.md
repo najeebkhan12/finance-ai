@@ -1,36 +1,187 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FinanceAI - Premium AI Finance Chat Application
+
+A modern, premium AI-powered financial assistant built with Next.js 14, featuring real-time stock data, intelligent chat with streaming responses, and a beautiful Claude/Perplexity-inspired UI.
+
+## Features
+
+### Core Features
+- **Premium Chat UI** - Streaming responses, chat history, responsive design
+- **Dual Modes** - Finance mode for educational content, Search mode with citations
+- **Real-time Stock Data** - Live quotes, market movers, and stock search (Alpha Vantage)
+- **Watchlist** - Track your favorite stocks with real-time updates
+- **Financial Calendar** - Earnings, IPOs, dividends, and economic events
+- **Community** - Text channels and live video streaming for hosts
+- **Knowledge Base (RAG)** - Upload documents for context-aware responses
+
+### User Features
+- **Authentication** - Supabase auth with Google/GitHub OAuth
+- **Subscriptions** - Stripe-powered free/pro/enterprise tiers
+- **Settings** - Profile, appearance, notifications, security
+
+### Admin Features
+- Dashboard with user/analytics overview
+- User management
+- Document management
+- Prompt template management
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Styling**: Tailwind CSS
+- **UI Components**: Radix UI primitives
+- **AI**: Ollama (local LLM) with streaming
+- **Database**: Supabase (PostgreSQL + Auth + Vector)
+- **Payments**: Stripe
+- **Stock Data**: Alpha Vantage API
+- **State**: Zustand
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+
+- npm or yarn
+- Ollama (for local LLM)
+- Supabase account
+- Alpha Vantage API key
+- Stripe account (for payments)
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd finance-ai
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Copy environment variables:
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Configure your environment variables:
+```env
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NEXT_PUBLIC_APP_NAME=FinanceAI
 
-## Learn More
+# Supabase
+SUPABASE_URL=your_supabase_url
+SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 
-To learn more about Next.js, take a look at the following resources:
+# Stripe
+STRIPE_SECRET_KEY=sk_test_xxx
+STRIPE_WEBHOOK_SECRET=whsec_xxx
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_xxx
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Alpha Vantage
+ALPHA_VANTAGE_API_KEY=your_api_key
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Ollama
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama3.2
+```
 
-## Deploy on Vercel
+5. Set up Supabase:
+   - Create a new project at [supabase.com](https://supabase.com)
+   - Run the SQL schema in `supabase/schema.sql`
+   - Enable Google/GitHub OAuth in Authentication settings
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+6. Start Ollama:
+```bash
+ollama pull llama3.2
+ollama serve
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+7. Run the development server:
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Project Structure
+
+```
+src/
+├── app/                    # Next.js App Router pages
+│   ├── (auth)/            # Auth pages (login, signup)
+│   ├── (dashboard)/       # Protected dashboard pages
+│   ├── api/               # API routes
+│   └── layout.tsx         # Root layout
+├── components/
+│   ├── ui/                # Base UI components
+│   ├── chat/              # Chat components
+│   ├── stocks/            # Stock/finance components
+│   ├── layout/            # Layout components
+│   ├── admin/             # Admin panel components
+│   └── community/         # Community components
+├── lib/
+│   ├── api/               # External API integrations
+│   ├── ai/                # AI/LLM integration
+│   ├── stores/            # Zustand stores
+│   ├── supabase/          # Supabase clients
+│   └── utils/             # Utility functions
+├── config/                # App configuration
+└── types/                 # TypeScript types
+```
+
+## API Routes
+
+- `POST /api/chat` - Chat with AI (streaming)
+- `GET /api/stocks` - Stock data (quote, search, intraday, daily)
+- `GET /api/market` - Market data (movers, calendar)
+- `POST /api/stripe/checkout` - Create Stripe checkout session
+- `POST /api/webhooks/stripe` - Stripe webhook handler
+- `GET /api/auth/callback` - OAuth callback
+
+## Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Import project in Vercel
+3. Configure environment variables
+4. Deploy
+
+### Environment Variables for Production
+
+Make sure to set all environment variables in your Vercel dashboard. Use production keys for Stripe and Supabase.
+
+## Subscription Plans
+
+| Feature | Free | Pro ($19/mo) | Enterprise ($99/mo) |
+|---------|------|--------------|---------------------|
+| Messages/day | 10 | Unlimited | Unlimited |
+| Stock Data | Basic | Real-time | Real-time |
+| Watchlist | 5 stocks | Unlimited | Unlimited |
+| Documents | 0 | 50 | Unlimited |
+| Search Mode | No | Yes | Yes |
+| API Access | No | No | Yes |
+| Priority Support | No | Yes | Yes |
+
+## Safety & Compliance
+
+- Automatic disclaimers on investment-related queries
+- Content filtering for inappropriate requests
+- No personalized financial advice
+- Clear distinction between educational content and recommendations
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+## License
+
+MIT License - see LICENSE file for details
