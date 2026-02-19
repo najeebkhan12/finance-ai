@@ -13,16 +13,16 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const { sidebarOpen } = useUIStore()
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zinc-950">
+    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950">
       <Sidebar />
       <div
         className={cn(
-          'transition-all duration-300',
-          sidebarOpen ? 'lg:ml-64' : 'lg:ml-16'
+          'transition-all duration-300 ease-in-out',
+          sidebarOpen ? 'ml-64' : 'ml-20'
         )}
       >
         <Header />
-        <main className="p-4 lg:p-6">{children}</main>
+        <main className="p-6">{children}</main>
       </div>
     </div>
   )

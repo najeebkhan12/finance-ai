@@ -56,22 +56,15 @@ interface UIState {
   setCommandPaletteOpen: (open: boolean) => void
 }
 
-export const useUIStore = create<UIState>()(
-  persist(
-    (set) => ({
-      theme: 'system',
-      sidebarOpen: true,
-      commandPaletteOpen: false,
-      setTheme: (theme) => set({ theme }),
-      setSidebarOpen: (sidebarOpen) => set({ sidebarOpen }),
-      toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
-      setCommandPaletteOpen: (commandPaletteOpen) => set({ commandPaletteOpen }),
-    }),
-    {
-      name: 'ui-storage',
-    }
-  )
-)
+export const useUIStore = create<UIState>()((set, get) => ({
+  theme: 'system',
+  sidebarOpen: true,
+  commandPaletteOpen: false,
+  setTheme: (theme) => set({ theme }),
+  setSidebarOpen: (sidebarOpen) => set({ sidebarOpen }),
+  toggleSidebar: () => set({ sidebarOpen: !get().sidebarOpen }),
+  setCommandPaletteOpen: (commandPaletteOpen) => set({ commandPaletteOpen }),
+}))
 
 interface WatchlistState {
   items: string[]
