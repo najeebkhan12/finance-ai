@@ -1,6 +1,19 @@
-# FinanceAI - Premium AI Finance Chat Application
+Here’s a stronger, more skill-focused version of your description that highlights LLM, AI integration, and engineering depth:
 
-A modern, premium AI-powered financial assistant built with Next.js 14, featuring real-time stock data, intelligent chat with streaming responses, and a beautiful Claude/Perplexity-inspired UI.
+---
+
+**FinanceAI – Advanced AI-Powered Financial Assistant (LLM + Local Inference)**
+
+A production-grade AI finance assistant built with Next.js 14, powered by locally hosted LLMs via Ollama, designed for privacy-first, low-latency intelligent financial interactions.
+
+Key highlights:
+
+* **LLM Integration (Local + Streaming):** Implemented real-time conversational AI using locally deployed models (Ollama), with token-level streaming for responsive chat UX.
+* **AI-Oriented Architecture:** Designed modular pipelines for prompt orchestration, context handling, and dynamic response generation tailored to financial queries.
+* **Real-Time Financial Data Integration:** Combined live stock market data with LLM reasoning to deliver context-aware insights and analysis.
+* **Advanced UI/UX:** Built a high-performance, Claude/Perplexity-inspired interface with streaming responses, chat history, and seamless user interaction.
+* **Privacy-First AI Deployment:** Leveraged on-device/local inference to eliminate dependency on external APIs, ensuring data security and cost efficiency.
+
 
 ## Features
 
