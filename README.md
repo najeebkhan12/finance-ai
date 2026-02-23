@@ -1,7 +1,3 @@
-Here’s a stronger, more skill-focused version of your description that highlights LLM, AI integration, and engineering depth:
-
----
-
 **FinanceAI – Advanced AI-Powered Financial Assistant (LLM + Local Inference)**
 
 A production-grade AI finance assistant built with Next.js 14, powered by locally hosted LLMs via Ollama, designed for privacy-first, low-latency intelligent financial interactions.
